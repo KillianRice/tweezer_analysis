@@ -6,7 +6,7 @@ function [files] = save_data_to_txt_ver4(analyVar, indivDataset)
     output_dir = './out/';
     
     % Options
-    use_dac = 0;
+    use_dac = 1;
     use_labview = 0;
     use_images = 0; %analyVar.UseImages;
     use_mcs = analyVar.UseMCS;
@@ -15,7 +15,7 @@ function [files] = save_data_to_txt_ver4(analyVar, indivDataset)
     use_COM = 0;
     
     indVarField = {'imagevcoAtom'};
-    depVarField = {'sfiIntegral'};
+    depVarField = {'sfiIntegral', 'wavemeterBack'};
     %depVarField = {'sfiIntegral', 'sfiIntegral_roi1_ratio', 'sfiIntegral_roi2_ratio', 'sfiIntegral_roi1', 'sfiIntegral_roi2'};
     %depVarField = {'wavemeterAtom', 'wavemeterBack'};
     %depVarField = {'TotalCountsImg1Raw'}

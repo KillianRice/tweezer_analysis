@@ -196,6 +196,7 @@ fprintf('\nCollecting Image Backgrounds...\n');
             % Plot the 2D image
             figure;
             imagesc(difference2DImg);
+            axis xy; % images sc inverts y axis so this undoes that 
             
             % Add a colorbar on the side
             colorbar;

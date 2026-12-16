@@ -22,6 +22,13 @@ function [plotHan axHan] = default_plot(analyVar,iter,figNum,label,titleCell,leg
 %% Call figure
 figure(figNum);
 
+%% Generate array of colors
+colorsarray = hsv(100);
+
+%% Generate array of markers
+markers= repmat({"o", "+", "*", ".", "x", "_", "|", "square", "diamond", "^", "v", ">", "<", "pentagram", "hexagram"},1,7);
+markers = markers(1:100);
+
 %% Check size of title
 % If title is 1 element make this the main title
 % if title is equal to the number of data vectors then use all

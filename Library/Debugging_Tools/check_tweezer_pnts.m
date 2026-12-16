@@ -12,6 +12,8 @@ function tweezerROI = check_tweezer_pnts(varargin)
 %   analyVar.analyOutDir/tweezerROI.txt
 %   analyVar.analyOutDir/tweezerROI.mat
 
+close all;
+
 %% Load variables
 analyVar = AnalysisVariables;
 indivDataset = get_indiv_batch_data(analyVar);
@@ -51,38 +53,42 @@ num = 0;
 for basenameNum = 1:analyVar.numBasenamesAtom
     for k = 1:indivDataset{basenameNum}.CounterAtom
     
-        atomFile = [analyVar.dataDir char(indivDataset{basenameNum}.fileAtom(k)) analyVar.dataAtom];
-        backFile = [analyVar.dataDir char(indivDataset{basenameNum}.fileBack(k)) analyVar.dataBack];
+%         atomFile = [analyVar.dataDir char(indivDataset{basenameNum}.fileAtom(k)) analyVar.dataAtom];
+%         backFile = [analyVar.dataDir char(indivDataset{basenameNum}.fileBack(k)) analyVar.dataBack];
+%     
+%         sFID = fopen(atomFile,'rb','ieee-be');
+%         tFID = fopen(backFile,'rb','ieee-be');
+%     
+%         if sFID < 0
+%             error('Could not open atom file:\n%s', atomFile);
+%         end
+%     
+%         if tFID < 0
+%             error('Could not open background file:\n%s', backFile);
+%         end
     
-        sFID = fopen(atomFile,'rb','ieee-be');
-        tFID = fopen(backFile,'rb','ieee-be');
+        % fullRawImageAtom = double(fread(sFID, analyVar.matrixSize, '*int16'));
+        % fullRawImageBack = double(fread(tFID, analyVar.matrixSize, '*int16'));
+        fullRawImageAtom = indivDataset{basenameNum}.rawAtomImages(:,k);
+        fullRawImageBack = indivDataset{basenameNum}.rawBackImages(:,k);
     
-        if sFID < 0
-            error('Could not open atom file:\n%s', atomFile);
-        end
-    
-        if tFID < 0
-            error('Could not open background file:\n%s', backFile);
-        end
-    
-        fullRawImageAtom = double(fread(sFID, analyVar.matrixSize, '*int16'));
-        fullRawImageBack = double(fread(tFID, analyVar.matrixSize, '*int16'));
-    
-        fclose(sFID);
-        fclose(tFID);
+%         fclose(sFID);
+%         fclose(tFID);
     
         if analyVar.UseImages_Fluorescence == 1
-            prelimRawAtoms = fullRawImageAtom - fullRawImageBack;
+            prelimRawAtoms = fullRawImageAtom- fullRawImageBack;
         else
             prelimRawAtoms = log(abs(fullRawImageBack)) - log(abs(fullRawImageAtom));
         end
+
+        prelimRawAtoms = reshape(prelimRawAtoms, analyVar.matrixSize);
     
         avgPrelimRawAtoms = avgPrelimRawAtoms + prelimRawAtoms;
         num = num + 1;
     end
 end
 
-avgPrelimRawAtoms = avgPrelimRawAtoms ./ num ;
+avgPrelimRawAtoms = avgPrelimRawAtoms ./ num;
 
 %% Same ROI cut construction as check_pnts
 roiSideLength = 2*analyVar.roiWinRadAtom(basenameNum) + 1;
@@ -310,8 +316,8 @@ tweezerROI.roiHalfWidthPix = roiRadiusPix;
 tweezerROI.roiShape = 'square';
 tweezerROI.basenameNum = basenameNum;
 tweezerROI.imageIndex = k;
-tweezerROI.atomFile = atomFile;
-tweezerROI.backFile = backFile;
+% tweezerROI.atomFile = atomFile;
+% tweezerROI.backFile = backFile;
 
 matFile = fullfile(analyVar.analyOutDir, 'tweezerROI.mat');
 save(matFile, 'tweezerROI');
@@ -340,6 +346,7 @@ figure(502); clf;
 
 %pcolor(Ypix, Xpix, roiCutImage);
 imagesc(roiCutImage)
+axis xy;   % images sc inverts y axis so this undoes that 
 axis image
 shading flat;
 %axis equal tight;
@@ -387,6 +394,7 @@ for idx = 1:nTweezers
 
     subplot(nRows, nCols, idx);
     imagesc(roiImg);
+    axis xy; % images sc inverts y axis so this undoes that 
     axis image off;
     title(sprintf('ROI %d', idx));
 end

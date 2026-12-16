@@ -4,9 +4,9 @@ function funcOut = sfi_gaussian(analyVar, indivDataset, avgDataset)
 
     indVarField = 'imagevcoAtom';
     % depVarField = 'sfiIntegral_roi1';
-    %depVarField = 'sfiIntegral';
+    depVarField = 'sfiIntegral';
     %depVarField = 'OD_TotalCounts';
-    depVarField = 'winTotNum';
+    %depVarField = 'winTotNum';
 
     function x0 = initial_guess(x, y)
 

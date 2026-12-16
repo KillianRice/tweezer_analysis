@@ -4,16 +4,16 @@ function funcOut = DAQ_voltages(analyVar, indivDataset, avgDataset)
     
     time_axis = 1; % if 1 plots against time axis, else plots against imagevcoatom
 
-    use_channels = [1 1 0 0 0 0 0 0]; % which channels to plot
+    use_channels = [0 0 0 0 0 1 1 1]; % which channels to plot
     
     channel_names = {'413 nm_specPD',...                                    % AI 0
                     '461nm_specPD',...                                      % AI 1
                     '',...                                                  % AI 2
                     '',...                                                  % AI 3
                     '',...                                                  % AI 4
-                    '',...                                                  % AI 5
-                    '',...                                                  % AI 6
-                    '',...                                                  % AI 7
+                    '320nm_0_Order',...                                                  % AI 5
+                    '689nm_specPD',...                                                  % AI 6
+                    '689nm_specPD',...                                                  % AI 7
                     };
     
     daq_line_format = '%{yyyy.MM.dd-HH:mm:ss}D%f%f%f%f%f%f%f%f%f';
